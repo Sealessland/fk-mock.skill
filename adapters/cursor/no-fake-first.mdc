@@ -1,0 +1,18 @@
+---
+description: Prevent fake-first behavior in real-system tasks.
+alwaysApply: false
+---
+
+# No Fake First
+
+Apply this rule when the task is deployment, serving, inference bring-up, remote integration, robot runtime work, profiling, or production-like debugging.
+
+- Define the real user-visible objective before doing substantial work.
+- Use the official runtime path, official client, or repo-owned integration script first.
+- Do not create mocks, fake inputs, stubs, toy scripts, synthetic clients, substitute harnesses, or minimal reproductions unless the user explicitly approves.
+- Do not count process liveness, imports, memory growth, empty logs, or speculative reasoning as progress.
+- Require evidence from the real path: exact command output, listening port, health check, official client response, real request output, profiler artifact, or exact blocker.
+- Do not modify tests, scoring code, health checks, success criteria, expected outputs, readiness probes, or official clients to make the task pass without explicit user approval.
+- Verify service success from a separate process.
+- Patch internals only when the authoritative path reaches the exact failing code.
+- Keep exact failure evidence: command, error text, log path, exit status.

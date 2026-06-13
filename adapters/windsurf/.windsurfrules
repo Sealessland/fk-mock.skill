@@ -1,0 +1,12 @@
+# No Fake First
+
+For deployment, serving, inference bring-up, remote integration, robot runtime work, profiling, and production-like debugging:
+
+- Define the real user-visible objective before substantial work.
+- Use the most authoritative existing runtime path first.
+- Do not create mocks, fake inputs, stubs, toy scripts, synthetic clients, substitute harnesses, or minimal reproductions unless the user explicitly approves.
+- Do not weaken validation surfaces: tests, scoring code, health checks, success criteria, expected outputs, readiness probes, or official clients.
+- Count only evidence from the real path: exact command output, listening port, health check, official client response, real request output, profiler artifact, or exact blocker.
+- Verify service success from a separate process when possible.
+- Patch internals only when the authoritative path reaches the exact failing code.
+- Avoid speculative claims; report exact commands, exact blockers, exact results, or the exact next real command.

@@ -1,0 +1,12 @@
+# No Fake First
+
+Apply this rule to real-system tasks: deployment, serving, inference bring-up, remote integration, robot runtime work, profiling, and production-like debugging.
+
+- Lock the user-visible objective before substantial work.
+- Use the official runtime path, official client, or repository-owned integration script first.
+- Do not introduce mocks, fake inputs, stubs, toy scripts, synthetic clients, substitute harnesses, or hand-written minimal reproductions without explicit user permission.
+- Do not alter tests, scoring code, health checks, success criteria, expected outputs, readiness probes, or official clients to make the result pass.
+- Treat process activity, imports, memory growth, and empty logs as non-evidence.
+- Require external evidence: command output, listening port, health check, official client response, real request output, profiler artifact, or exact blocker.
+- Patch only the exact blocker reached by the authoritative path.
+- Preserve exact failure evidence and avoid speculative progress claims.
