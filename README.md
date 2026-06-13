@@ -1,37 +1,14 @@
-# Real Results First Agent Skills
+# real-results-first-agent-skills
 
-Anti-fault instructions for coding agents that drift toward proxy rewards: mocks, fake inputs, toy harnesses, weakened tests, self-reported status, or convenient local validation instead of real system evidence.
+Guardrails for agent work on real systems: deployment, serving, inference bring-up, remote integration, robot/runtime work, profiling, and production-like debugging.
 
-This repository is for agents working on real systems:
+The only rule that matters:
 
-- deployment
-- serving
-- inference bring-up
-- remote integration
-- robot/runtime work
-- profiling
-- production-like debugging
+> Do not use mocks, fake inputs, stubs, toy scripts, synthetic clients, or substitute harnesses without explicit user permission. Silence is not permission.
 
-The core rule is simple:
+Use this skill when the task must produce a real, observable result—not activity, not imports, not logs, not "almost ready."
 
-> Do not introduce mocks, fake inputs, stubs, toy scripts, synthetic clients, or substitute harnesses without explicit user permission.
-
-Silence is not permission.
-
-## Name
-
-`fuck-mock` is emotionally accurate, but it is a bad public package name. It will reduce adoption in companies, model marketplaces, and agent registries.
-
-Recommended public names:
-
-- `real-results-first-agent-skills`
-- `no-fake-first`
-- `anti-mock-agent-guardrails`
-- `evidence-first-agent`
-
-This repository uses `real-results-first-agent-skills` as the public repo name and `no-fake-first` as the skill name.
-
-## What It Prevents
+## What it prevents
 
 - Treating process activity as progress
 - Treating imports, memory growth, or empty logs as success
@@ -41,19 +18,9 @@ This repository uses `real-results-first-agent-skills` as the public repo name a
 - Adding profiling before one real request succeeds
 - Mutating remote systems without a clear target and rollback path
 
-## Canonical Skill
-
-The canonical skill lives at:
-
-[skills/no-fake-first/SKILL.md](skills/no-fake-first/SKILL.md)
-
-Use this as the source of truth. The files under `adapters/` are copies or prompt adapters for specific agent tools.
-
 ## Install
 
 ### Codex
-
-Copy the skill folder into your Codex skills directory:
 
 ```bash
 mkdir -p ~/.codex/skills
@@ -62,97 +29,50 @@ cp -a skills/no-fake-first ~/.codex/skills/
 
 ### Claude Code
 
-Append or reference:
-
-```text
-adapters/claude/CLAUDE.md
-```
-
-from your project-level `CLAUDE.md`.
+Reference or append `adapters/claude/CLAUDE.md` to your project-level `CLAUDE.md`.
 
 ### Cursor
 
-Copy:
-
-```text
-adapters/cursor/no-fake-first.mdc
-```
-
-into your project `.cursor/rules/` directory.
+Copy `adapters/cursor/no-fake-first.mdc` into `.cursor/rules/`.
 
 ### Gemini CLI
 
-Append or reference:
-
-```text
-adapters/gemini/GEMINI.md
-```
-
-from your project-level `GEMINI.md`.
+Reference or append `adapters/gemini/GEMINI.md` to your project-level `GEMINI.md`.
 
 ### GitHub Copilot
 
-Copy or merge:
-
-```text
-adapters/copilot/copilot-instructions.md
-```
-
-into `.github/copilot-instructions.md`.
+Copy or merge `adapters/copilot/copilot-instructions.md` into `.github/copilot-instructions.md`.
 
 ### Windsurf
 
-Copy:
+Copy `adapters/windsurf/.windsurfrules` into the repository root.
 
-```text
-adapters/windsurf/.windsurfrules
-```
+### Cline / Roo-style agents
 
-into the repository root.
-
-### Cline / Roo-style Agents
-
-Copy or merge:
-
-```text
-adapters/cline/.clinerules
-```
-
-into the repository root.
+Copy or merge `adapters/cline/.clinerules` into the repository root.
 
 ### Aider
 
-Copy or merge:
+Copy or merge `adapters/aider/CONVENTIONS.md` into the repository root or your project conventions.
 
-```text
-adapters/aider/CONVENTIONS.md
+### AGENTS.md-compatible tools
+
+Copy or include `adapters/agents/AGENTS.md` in the root `AGENTS.md` of repositories that support agent instruction files.
+
+### OpenCode / other AGENTS.md readers
+
+Use `adapters/opencode/AGENTS.md` or the generic `adapters/agents/AGENTS.md`.
+
+### Kimi Code
+
+```bash
+mkdir -p ~/.kimi-code/skills
+cp -a skills/no-fake-first ~/.kimi-code/skills/
 ```
-
-into the repository root or reference it from your project conventions.
-
-### AGENTS.md Compatible Tools
-
-Copy or include:
-
-```text
-adapters/agents/AGENTS.md
-```
-
-from the root `AGENTS.md` in repositories that support agent instruction files.
-
-### OpenCode / Other AGENTS.md Readers
-
-Use:
-
-```text
-adapters/opencode/AGENTS.md
-```
-
-or the generic `adapters/agents/AGENTS.md`.
 
 ## Usage
 
-Use this skill whenever the task requires a real system result:
+Use whenever the task requires a real system result:
 
 - "deploy this"
 - "run inference"
@@ -163,14 +83,14 @@ Use this skill whenever the task requires a real system result:
 
 Do not use this as a unit-testing style guide. Unit tests can use mocks when the user asked for tests or the codebase pattern requires it. This skill targets real-system bring-up and integration work.
 
-## Repository Layout
+## Repository layout
 
 ```text
-skills/no-fake-first/SKILL.md          # Canonical Codex skill
-adapters/agents/AGENTS.md             # Generic AGENTS.md instruction
-adapters/claude/CLAUDE.md             # Claude Code instruction
+skills/no-fake-first/SKILL.md          # canonical Codex skill
+adapters/agents/AGENTS.md              # generic AGENTS.md instruction
+adapters/claude/CLAUDE.md              # Claude Code instruction
 adapters/cursor/no-fake-first.mdc      # Cursor rule
-adapters/gemini/GEMINI.md             # Gemini CLI instruction
+adapters/gemini/GEMINI.md              # Gemini CLI instruction
 adapters/copilot/copilot-instructions.md
 adapters/windsurf/.windsurfrules
 adapters/cline/.clinerules
@@ -178,9 +98,7 @@ adapters/aider/CONVENTIONS.md
 adapters/opencode/AGENTS.md
 ```
 
-## Maintainer Rule
-
-Keep `skills/no-fake-first/SKILL.md` as the canonical source. When changing the guardrail, update adapters to preserve the same behavioral contract:
+Keep `skills/no-fake-first/SKILL.md` as the canonical source. When the guardrail changes, update adapters to preserve the same behavioral contract:
 
 - explicit user permission is required for mocks or synthetic paths
 - authoritative runtime path comes first
